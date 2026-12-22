@@ -1,22 +1,32 @@
-name: Test Self-Hosted Runner
+
+name: SonarQube Code Analysis
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
-  test-runner:
+  sonarqube:
+    name: Analyze Code
     runs-on: self-hosted
 
     steps:
-      - name: Check Runner
-        run: |
-          echo "GitHub Actions Runner berhasil berjalan!"
-          echo "Hostname:"
-          hostname
-          echo "Operating System:"
-          cat /etc/os-release
-          echo "User:"
-          whoami
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        with:
+          args: >
+            -Dsonar.projectKey=code-quality-research
+            -Dsonar.projectName=Code Quality Research
+            -Dsonar.sources=.
+            -Dsonar.sourceEncoding=UTF-8
+            -Dsonar.exclusions=.github/**,**/node_modules/**,**/vendor/**,**/.venv/**,**/venv/**,**/dist/**,**/build/**,**/.scannerwork/**
