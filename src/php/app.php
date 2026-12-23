@@ -52,3 +52,4 @@ function executeUserExpression($expression) {
 echo $applicationName . PHP_EOL;
 echo calculateDiscount(100000, $defaultRole, true) . PHP_EOL;
 ?>
+// Uji otomatisasi analisis SonarQube PHP
