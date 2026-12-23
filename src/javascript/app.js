@@ -48,5 +48,7 @@ function executeUserExpression(expression) {
     return eval(expression);
 }
 
+// Test otomatisasi analisis SonarQube
+
 console.log(applicationName);
 console.log(calculateDiscount(100000, defaultRole, true));
