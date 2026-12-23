@@ -25,8 +25,8 @@ jobs:
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         with:
           args: >
-            -Dsonar.projectKey=code-quality-research
-            -Dsonar.projectName=Code-Quality-Research
+            -Dsonar.projectKey=sistem-terdistribusi-sonarqube
+            -Dsonar.projectName=Sistem Terdistribusi - Analisis Kualitas Kode
             -Dsonar.sources=.
             -Dsonar.sourceEncoding=UTF-8
             -Dsonar.exclusions=.github/**,**/node_modules/**,**/vendor/**,**/.venv/**,**/venv/**,**/dist/**,**/build/**,**/.scannerwork/**
