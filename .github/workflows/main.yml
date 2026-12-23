@@ -1,4 +1,3 @@
-
 name: SonarQube Code Analysis
 
 on:
@@ -7,26 +6,47 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   sonarqube:
     name: Analyze Code
-    runs-on: self-hosted
+    runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 20
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: SonarQube Scan
+      - name: Validate SonarQube secrets
+        shell: bash
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${SONAR_TOKEN}" ]]; then
+            echo "::error::Secret SONAR_TOKEN is missing or empty."
+            exit 1
+          fi
+          if [[ -z "${SONAR_HOST_URL}" ]]; then
+            echo "::error::Secret SONAR_HOST_URL is missing or empty."
+            exit 1
+          fi
+          echo "SonarQube secrets are present."
+          echo "SonarQube host: ${SONAR_HOST_URL}"
+
+      - name: Analyze with SonarQube
         uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         with:
-          args: >
+          args: >-
             -Dsonar.projectKey=sistem-terdistribusi-sonarqube
-            -Dsonar.projectName="Sistem Terdistribusi - Analisis Kualitas Kode"
-            -Dsonar.sources=.
+            -Dsonar.sources=src
             -Dsonar.sourceEncoding=UTF-8
-            -Dsonar.exclusions=.github/**,**/node_modules/**,**/vendor/**,**/.venv/**,**/venv/**,**/dist/**,**/build/**,**/.scannerwork/**
+            -Dsonar.exclusions=**/node_modules/**,**/vendor/**,**/.venv/**,**/venv/**,**/dist/**,**/build/**,**/.scannerwork/**
