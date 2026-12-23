@@ -54,3 +54,4 @@ def main():
 if __name__ == "__main__":
     main()
     # Uji otomatisasi analisis SonarQube Python
+# Pengujian otomatis SonarQube - tahap 2
