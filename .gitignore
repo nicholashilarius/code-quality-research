@@ -1,0 +1,17 @@
+# Kredensial
+.env
+.env.*
+!.env.example
+
+# Hasil kerja scanner
+.scannerwork/
+
+# Dependensi dan lingkungan lokal
+node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+
+# Berkas video dibagikan lewat tautan, bukan lewat Git
+video/*.mp4
